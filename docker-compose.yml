@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: api-pract20-azure
+    ports:
+      - "3031:3031"
+    #volumes:
+    #  - .:/app
+    #  - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - PORT=3031
+    env_file:
+      - .env
+    restart: unless-stopped
